@@ -1,0 +1,94 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Mahasiswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        let mahasiswa = [];
+
+        function KIRIMDATA(event) {
+            event.preventDefault();
+            const form = event.target;
+            const data = {
+                nama: form.nama.value,
+                nim: form.nim.value,
+                semester: form.semester.value,
+                prodi: form.prodi.value,
+                email: form.email.value,
+            };
+            mahasiswa.push(data);
+            form.reset();
+            tampilkanData();
+        }
+
+        function tampilkanData() {
+            const tableBody = document.getElementById("table-body");
+            tableBody.innerHTML = "";
+            mahasiswa.forEach((mhs, index) => {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td class="border px-4 py-2">${index + 1}</td>
+                        <td class="border px-4 py-2">${mhs.nama}</td>
+                        <td class="border px-4 py-2">${mhs.nim}</td>
+                        <td class="border px-4 py-2">${mhs.semester}</td>
+                        <td class="border px-4 py-2">${mhs.prodi}</td>
+                        <td class="border px-4 py-2">${mhs.email}</td>
+                    </tr>
+                `;
+            });
+        }
+    </script>
+</head>
+<body class="flex p-8 bg-gray-100">
+    <div class="w-1/2 p-4 bg-white rounded shadow">
+        <h2 class="text-2xl font-bold mb-4">Input Data</h2>
+        <form onsubmit="KIRIMDATA(event)">
+            <div class="mb-4">
+                <label class="block mb-1" for="nama">Nama:</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" id="nama" required>
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1" for="nim">NIM:</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" id="nim" required>
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1" for="semester">Semester:</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="number" id="semester" required>
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1" for="prodi">Program Studi:</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="text" id="prodi" required>
+            </div>
+            <div class="mb-4">
+                <label class="block mb-1" for="email">Email:</label>
+                <input class="w-full border border-gray-300 p-2 rounded" type="email" id="email" required>
+            </div>
+            <button class="w-full bg-gray-500 text-white p-2 rounded" type="submit">KIRIM DATA</button>
+        </form>
+    </div>
+    <div class="w-1/2 p-4 bg-white rounded shadow ml-4">
+        <h2 class="text-2xl font-bold mb-4">Tabel Mahasiswa</h2>
+        <table class="min-w-full border">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border px-4 py-2">No</th>
+                    <th class="border px-4 py-2">Nama</th>
+                    <th class="border px-4 py-2">NIM</th>
+                    <th class="border px-4 py-2">Semester</th>
+                    <th class="border px-4 py-2">Program Studi</th>
+                    <th class="border px-4 py-2">Email</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- Data Mahasiswa akan ditampilkan di sini -->
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+<Artifact>
